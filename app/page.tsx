@@ -62,8 +62,8 @@ export default function Portfolio() {
                   Computer Science + Business [at] Western / Ivey
                 </p>
                 <p>
-                  Passionate about chess, tennis, climbing, and exploring
-                  rainforests.
+                  Passionate about competitve chess, tennis, climbing, and exploring
+                  rainforests!
                 </p>
                 <p>
                   Building + engineering [at] the {" "}

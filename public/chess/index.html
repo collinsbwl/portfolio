@@ -113,7 +113,7 @@ html.embed{-webkit-user-select:none;user-select:none}
 html.embed .piece, html.embed .hit{cursor:default;pointer-events:none}
 html.embed *{transition:fill .3s,stroke .3s,color .3s,background-color .3s,border-color .3s}
 html.embed .wrap{max-width:none;padding:0;gap:10px}
-html.embed .head, html.embed .hint, html.embed #game-title, html.embed #log{display:none}
+html.embed .head, html.embed .hint, html.embed #game-title, html.embed #log, html.embed .controls button{display:none}
 /* plain text links instead of boxed buttons, like the links in the host page's intro */
 html.embed button{padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-size:.85rem;font-weight:400}
 html.embed button:hover{text-decoration:underline;text-underline-offset:4px}
@@ -620,9 +620,10 @@ const playBtn = document.getElementById('play'), titleEl = document.getElementBy
 function setStatus(moving) {
   const n = Math.floor((played.length - 1) / 2) + 1, dots = played.length % 2 ? '.' : '…';
   const lastTxt = played.length ? `${n}${dots} ${played[played.length - 1]}` : '';
+  // Embedded: show only the moves being played.
+  if (embed) { statusEl.textContent = lastTxt; return; }
   if (over) { statusEl.textContent = `${lastTxt} · Checkmate, 1–0`; return; }
   if (moving) { statusEl.textContent = lastTxt; return; }
-  if (embed) { statusEl.textContent = lastTxt; return; }
   statusEl.textContent = (lastTxt ? lastTxt + ' · ' : '') + (turn === 'w' ? 'White' : 'Black') + ' to move';
 }
 function renderLog() {
@@ -700,7 +701,7 @@ function reset(intro) {
   }
 }
 reset(true);
-// ?autoplay=1 replays the Opera Game once after the pieces drop in (runAuto waits for the intro)
+// ?autoplay=1 replays the Opera Game after the pieces drop in (runAuto waits for the intro); embedded, it loops
 if (new URLSearchParams(location.search).has('autoplay')) { auto = true; updateBtn(); runAuto(); }
 })();
 </script>
