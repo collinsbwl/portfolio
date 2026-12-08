@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import {
   DARK,
   DETAIL,
@@ -406,12 +406,9 @@ const scanPoints = Array.from({ length: SCAN_POINTS }, (_, i) => {
 
 export function CrewMateScene({ dark }: { dark: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
-  const id = useId();
   const c = dark ? DARK : LIGHT;
   useSceneClock(ref, SCAN_BEGIN);
 
-  const blur = `${id}-blur`;
-  const contact = `${id}-contact`;
   const puck = P(MAST_X, MAST_Y, PUCK_Z);
   const near = 3.0 + 0.3; // y of the near-side wheels
   const far = -0.3 - TIRE; // y of the far-side wheels
@@ -431,52 +428,6 @@ export function CrewMateScene({ dark }: { dark: boolean }) {
       role="img"
       aria-label="Isometric line drawing of the CrewMate rover assembling itself, then sweeping its LiDAR across the ground"
     >
-      <defs>
-        <filter id={blur} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="1.6" />
-        </filter>
-        <filter id={contact} x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="0.7" />
-        </filter>
-      </defs>
-
-      {/* Shadow under the rover, following its outline on the ground: the
-          chassis, the wheels on both sides and the two arms reaching ahead.
-          The shapes share one group so overlaps don't darken. */}
-      <g fill={c.ink} opacity={0.09} filter={`url(#${blur})`}>
-        <polygon points={quad(0, 0, 0, 5, 3)} />
-        {HUBS.flatMap((x) =>
-          [far, near].map((y0) => (
-            <polygon
-              key={`${x}-${y0}`}
-              points={quad(x - WHEEL_R, y0, 0, WHEEL_R * 2, TIRE)}
-            />
-          )),
-        )}
-        {[0.75, 2.25].map((y) => (
-          <polygon
-            key={y}
-            points={pts([
-              P(4.6, y - 0.22, 0),
-              P(6.85, y - 0.14, 0),
-              P(6.85, y + 0.14, 0),
-              P(4.6, y + 0.22, 0),
-            ])}
-          />
-        ))}
-      </g>
-      {/* Darker contact patches where each tyre meets the ground. */}
-      <g fill={c.ink} opacity={0.16} filter={`url(#${contact})`}>
-        {HUBS.flatMap((x) =>
-          [far, near].map((y0) => (
-            <polygon
-              key={`${x}-${y0}`}
-              points={quad(x - 0.35, y0 + 0.05, 0, 0.7, TIRE - 0.1)}
-            />
-          )),
-        )}
-      </g>
-
       {/* Scan range on the ground and the points the LiDAR picks up. */}
       <g opacity={0}>
         <path

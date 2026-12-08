@@ -10,8 +10,8 @@ type Project = {
   name: string;
   desc: string;
   tech: string;
-  // Award or highlight, shown as a pill under the name.
-  badge?: string;
+  // Awards or highlights, each shown as a pill under the name.
+  badges?: string[];
   // Buttons under the description. A github.com link gets the GitHub icon.
   links?: { label: string; href: string }[];
   // The isometric SVG scene for this project. It gets the current theme.
@@ -23,7 +23,7 @@ type Project = {
 const projects: Project[] = [
   {
     name: "Azure ProjectOS",
-    badge: "Microsoft Employee Hackathon",
+    badges: ["Microsoft Employee Hackathon"],
     desc: "An AI-powered product management tool",
     visual: ProjectOSScene,
     tech: "Azure OpenAI, PydanticAI, Python, FastAPI, PostgreSQL",
@@ -33,11 +33,15 @@ const projects: Project[] = [
   },
   {
     name: "Orbital Archipelago",
-    badge: "HackWestern Track Winner",
+    badges: ["HackWestern Track Winner", "Best Use of Solana"],
     desc: "A three-planet economy run by 105 AI agents",
     visual: OrbitalScene,
     tech: "TypeScript, React, Three.js, Gemini, Solana, Rust",
     links: [
+      {
+        label: "Code",
+        href: "https://github.com/collinsbwl/Orbital-Archipalago",
+      },
       {
         label: "Devpost",
         href: "https://devpost.com/software/orbital-archipelago",
@@ -60,6 +64,7 @@ const projects: Project[] = [
     tech: "RBC Product Fellowship",
     links: [{ label: "Website", href: "https://crewmate-mauve.vercel.app/" }],
   },
+  /* Hidden for now, along with the /projects list on the page.
   {
     name: "Ignition",
     desc: "Marketplace for startups and students",
@@ -79,6 +84,7 @@ const projects: Project[] = [
     desc: "A multiplayer iOS music trivia game",
     tech: "Swift, SwiftUI, MusicKit, AVKit, AVFoundation, Bonjour, XCode",
   },
+  */
 ];
 
 // Projects with a scene go in /highlights as cards; the rest go in the
@@ -110,17 +116,22 @@ export function HighlightsSection({ dark }: { dark: boolean }) {
               {project.name}
             </h3>
 
-            {project.badge && (
-              <span
-                className={`mt-2 inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-0.5 text-xs ${
-                  dark
-                    ? "bg-zinc-800 text-zinc-300"
-                    : "bg-zinc-200 text-zinc-700"
-                }`}
-              >
-                <Trophy size={12} aria-hidden="true" />
-                {project.badge}
-              </span>
+            {project.badges && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {project.badges.map((badge) => (
+                  <span
+                    key={badge}
+                    className={`inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-0.5 text-xs ${
+                      dark
+                        ? "bg-zinc-800 text-zinc-300"
+                        : "bg-zinc-200 text-zinc-700"
+                    }`}
+                  >
+                    <Trophy size={12} aria-hidden="true" />
+                    {badge}
+                  </span>
+                ))}
+              </div>
             )}
 
             {project.desc && (

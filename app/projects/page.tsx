@@ -2,7 +2,7 @@
 
 import { FadeIn } from "@/components/fade-in";
 import { NavBar } from "@/components/nav";
-import { HighlightsSection, ProjectsSection } from "@/components/projects";
+import { HighlightsSection /* , ProjectsSection */ } from "@/components/projects";
 import { useTheme } from "@/components/use-theme";
 
 export default function ProjectsPage() {
@@ -26,6 +26,7 @@ export default function ProjectsPage() {
           </h1>
           <HighlightsSection dark={dark} />
         </FadeIn>
+        {/* Hidden for now: the compact /projects list.
         <FadeIn delay={0.2}>
           <section className="mt-12">
             <h2
@@ -38,6 +39,7 @@ export default function ProjectsPage() {
             <ProjectsSection dark={dark} />
           </section>
         </FadeIn>
+        */}
       </div>
     </div>
   );
