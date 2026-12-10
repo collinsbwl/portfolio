@@ -1,0 +1,43 @@
+export const metadata = {
+  title: "Sample post",
+  date: "2026-12-07",
+  summary: "A placeholder that shows how an article looks. Replace or delete it.",
+  cover: "/writing/sample-post/cover.svg",
+  tags: ["meta"],
+  draft: true,
+};
+
+This is a placeholder article. It is marked `draft: true`, so it shows up when
+you run `npm run dev` but not on the live site.
+
+## Adding an article
+
+1. Create `content/writing/my-post.mdx`. It will live at `/product-cases/my-post`.
+2. Copy the `export const metadata = {...}` block from the top of this file and fill it in.
+3. Put the article's images in `public/writing/my-post/`.
+4. Remove `draft: true` when it's ready.
+
+## Images
+
+A normal Markdown image takes the full width:
+
+![A wide image](/writing/sample-post/wide.svg)
+
+Two images side by side:
+
+<Pair>
+  <Img src="/writing/sample-post/left.svg" alt="Left image" />
+  <Img src="/writing/sample-post/right.svg" alt="Right image" />
+</Pair>
+
+## Everything else
+
+Links work, like [the projects page](/projects). So do quotes:
+
+> A good default frees up attention for the part that is actually new.
+
+And code:
+
+```ts
+const opening = "London";
+```

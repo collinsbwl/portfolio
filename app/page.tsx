@@ -6,7 +6,6 @@ import { ChessEmbed } from "@/components/chess-embed";
 import { FadeIn } from "@/components/fade-in";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { NavBar } from "@/components/nav";
-// import { WritingSection } from "@/components/writing";
 import { useTheme } from "@/components/use-theme";
 
 export default function Portfolio() {
@@ -14,11 +13,10 @@ export default function Portfolio() {
 
   const work = [
     {
-      role: "Software Engineer intern",
+      role: "AI Software Engineer intern",
       company: "Bond Brand Loyalty",
       href: "https://bondbl.com/bond-ai/",
       period: "May 2026 - Aug 2026",
-      desc: "Client AI Solutions + Internal Apps",
     },
 
     {
@@ -26,7 +24,6 @@ export default function Portfolio() {
       company: "KGS Group",
       href: "https://www.kgsgroup.com/about/#heading-2",
       period: "June 2025 - Aug 2025",
-      desc: "Internal Platforms",
     },
 
     {
@@ -34,7 +31,20 @@ export default function Portfolio() {
       company: "CIBC",
       href: "https://cibc.mediaroom.com/2025-05-27-CIBC-launches-in-house-AI-platform-enterprise-wide-after-successful-pilot",
       period: "May 2024 - Aug 2024",
-      desc: "Cloud Migrations and AI Integration",
+    },
+
+    {
+      role: "Product",
+      company: "Autumn",
+      href: "https://www.autumn.co/",
+      period: "Jan 2024 - Apr 2024",
+    },
+
+    {
+      role: "Product Lead",
+      company: "Ivey Product Management Society",
+      href: "https://iveyproductsociety.com/",
+      period: "Oct 2023 - Present",
     },
   ];
 
@@ -65,6 +75,7 @@ export default function Portfolio() {
                   Passionate about competitve chess, tennis, climbing, and exploring
                   rainforests!
                 </p>
+                {/*
                 <p>
                   Building + engineering [at] the {" "}
                   <a
@@ -85,6 +96,7 @@ export default function Portfolio() {
                     Autumn.co.
                   </a>
                 </p>
+                */}
                 <div
                   className={`flex mt-4 items-center gap-4 ${
                     dark
@@ -158,10 +170,26 @@ export default function Portfolio() {
                       }`}
                     >
                       {/*Company*/}
-                      <div className="mb-1 text-sm flex items-baseline justify-between">
-                        <div className="flex items-baseline gap-2">
-                          <span className="group-hover:underline underline-offset-4">
+                      <div className="text-sm flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+                        <div className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="relative">
                             {item.company}
+                            {/* Hand-drawn underline that draws itself on hover/focus */}
+                            <svg
+                              viewBox="0 0 100 8"
+                              preserveAspectRatio="none"
+                              aria-hidden="true"
+                              className="absolute -bottom-1.5 left-0 h-2 w-full overflow-visible"
+                            >
+                              <path
+                                d="M0 4.5 C20 3 35 5.5 55 4 S85 3 100 4"
+                                pathLength={100}
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth={1.5}
+                                className="[stroke-dasharray:100] [stroke-dashoffset:100] transition-[stroke-dashoffset] duration-500 group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
+                              />
+                            </svg>
                           </span>
                           <span>{" · "}</span>
 
@@ -185,15 +213,6 @@ export default function Portfolio() {
                           {item.period}
                         </span>
                       </div>
-
-                      {/*Description*/}
-                      <p
-                        className={`text-sm ${
-                          dark ? "text-zinc-400" : "text-zinc-600"
-                        }`}
-                      >
-                        {item.desc}
-                      </p>
                     </a>
                   ))}
                 </div>
@@ -201,22 +220,6 @@ export default function Portfolio() {
             </section>
           </FadeIn>
 
-          {/*
-          <FadeIn delay={0.5}>
-            <section id="writing" className="mt-8">
-              <div>
-                <h2
-                  className={`mb-3 text-md font-mono ${
-                    dark ? "text-zinc-300" : "text-zinc-800"
-                  }`}
-                >
-                  /writing
-                </h2>
-                <WritingSection dark={dark} />
-              </div>
-            </section>
-          </FadeIn>
-          */}
         </div>
 
         <FadeIn delay={0.5}>

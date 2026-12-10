@@ -121,7 +121,12 @@ html.embed button:hover{text-decoration:underline;text-underline-offset:4px}
    Tailwind zinc-400 in dark mode, zinc-600 in light mode */
 html.embed[data-theme="dark"] button{color:oklch(70.5% 0.015 286.067)}
 html.embed[data-theme="light"] button{color:oklch(44.2% 0.017 285.786)}
-html.embed .controls{gap:12px}
+/* the rating sits under the current move; only shown on the home page */
+html.embed .controls{flex-direction:column;align-items:flex-start;gap:4px}
+/* hold the move's line open while it is still empty, so the rating doesn't drop when the first move appears */
+html.embed #status{min-height:1lh}
+#rating{display:none}
+html.embed #rating{display:block;color:var(--ink-soft);font-size:.8rem;white-space:nowrap}
 /* keep the status on the same line as the links (e.g. at checkmate) whenever there's room;
    very narrow frames, like phones, still wrap it underneath */
 @media (min-width:440px){
@@ -167,6 +172,7 @@ html.embed .controls{gap:12px}
       <button id="play" class="primary" type="button">Replay the Opera Game</button>
       <button id="reset" type="button">Reset board</button>
       <span id="status" aria-live="polite">White to move</span>
+      <span id="rating">chess.com 1909</span>
     </div>
     <p class="hint">Click a piece, then one of the marked squares. Pieces follow their movement rules, including castling and promotion; check isn't enforced.</p>
     <div>
