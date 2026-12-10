@@ -39,12 +39,21 @@ export default function Portfolio() {
       href: "https://www.autumn.co/",
       period: "Jan 2024 - Apr 2024",
     },
+  ];
 
+  const leadership = [
     {
       role: "Product Lead",
       company: "Ivey Product Management Society",
       href: "https://iveyproductsociety.com/",
-      period: "Oct 2023 - Present",
+      period: "2023 - Present",
+    },
+
+    {
+      role: "Accelerator Incubator Lead",
+      company: "Western Entrepreneurship Association",
+      href: "https://www.w5uwo.ca/",
+      period: "2024 - 2025",
     },
   ];
 
@@ -59,7 +68,42 @@ export default function Portfolio() {
         <div className="mb-4 grid gap-6">
           <FadeIn delay={0}>
             <header>
-              <h1 className="mb-2 text-xl font-semibold">Collin Sobowale</h1>
+              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <h1 className="text-xl font-semibold">Collin Sobowale</h1>
+                <div
+                  className={`flex items-center gap-3 ${
+                    dark
+                      ? "text-zinc-400 [&_a:hover]:text-zinc-200"
+                      : "text-zinc-600 [&_a:hover]:text-zinc-800"
+                  }`}
+                >
+                  <Link
+                    href="https://github.com/collinsbwl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="transition-colors"
+                  >
+                    <GithubIcon size={14} />
+                  </Link>
+                  <Link
+                    href="https://www.linkedin.com/in/collinsbwle/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="transition-colors"
+                  >
+                    <LinkedinIcon size={14} />
+                  </Link>
+                  <Link
+                    href="mailto:collinsbwle@gmail.com"
+                    aria-label="Email"
+                    className="transition-colors"
+                  >
+                    <Mail size={15} />
+                  </Link>
+                </div>
+              </div>
 
               <div
                 className={`max-w-xl space-y-1 text-sm leading-relaxed ${
@@ -97,39 +141,6 @@ export default function Portfolio() {
                   </a>
                 </p>
                 */}
-                <div
-                  className={`flex mt-4 items-center gap-4 ${
-                    dark
-                      ? "text-zinc-400 [&_a:hover]:text-zinc-200"
-                      : "text-zinc-600 [&_a:hover]:text-zinc-800"
-                  }`}
-                >
-                  <Link
-                    href="https://github.com/collinsbwl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="transition-colors"
-                  >
-                    <GithubIcon />
-                  </Link>
-                  <Link
-                    href="https://www.linkedin.com/in/collinsbwle/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="transition-colors"
-                  >
-                    <LinkedinIcon />
-                  </Link>
-                  <Link
-                    href="mailto:collinsbwle@gmail.com"
-                    aria-label="Email"
-                    className="transition-colors"
-                  >
-                    <Mail size={17} />
-                  </Link>
-                </div>
               </div>
 
               {/* Border Line */}
@@ -143,20 +154,28 @@ export default function Portfolio() {
         <div className="max-w-2xl">
           {/* Work, Projects, Writing Sections */}
           <FadeIn delay={0.2}>
-            {/* Work*/}
-            <section>
+            {[
+              { title: "/experience", items: work },
+              { title: "/leadership", items: leadership },
+            ].map(({ title, items }) => (
+            <section
+              key={title}
+              className={`not-first:mt-3 not-first:border-t not-first:pt-3 ${
+                dark ? "border-zinc-800" : "border-zinc-300"
+              }`}
+            >
               <div>
                 <h2
                   className={`mb-3 text-sm font-mono ${
                     dark ? "text-zinc-400" : "text-zinc-600"
                   }`}
                 >
-                  /experience
+                  {title}
                 </h2>
 
                 {/* While any experience is hovered the others fade, and the hovered one brightens */}
                 <div className="group/list space-y-2">
-                  {work.map((item) => (
+                  {items.map((item) => (
                     <a
                       key={`${item.role}-${item.company}`}
                       href={item.href}
@@ -172,6 +191,7 @@ export default function Portfolio() {
                       {/*Company*/}
                       <div className="text-sm flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
                         <div className="flex flex-wrap items-baseline gap-x-2">
+                          {/*Company*/}
                           <span className="relative">
                             {item.company}
                             {/* Hand-drawn underline that draws itself on hover/focus */}
@@ -218,6 +238,7 @@ export default function Portfolio() {
                 </div>
               </div>
             </section>
+            ))}
           </FadeIn>
 
         </div>
