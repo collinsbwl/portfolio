@@ -18,7 +18,7 @@ export default function ProjectsPage() {
         <NavBar dark={dark} setDark={setDark} />
         <FadeIn delay={0}>
           <h1
-            className={`mb-3 text-md font-mono ${
+            className={`mb-3 text-xs font-mono ${
               dark ? "text-zinc-200" : "text-zinc-800"
             }`}
           >
@@ -30,7 +30,7 @@ export default function ProjectsPage() {
         <FadeIn delay={0.2}>
           <section className="mt-12">
             <h2
-              className={`mb-3 text-md font-mono ${
+              className={`mb-3 text-xs font-mono ${
                 dark ? "text-zinc-200" : "text-zinc-800"
               }`}
             >

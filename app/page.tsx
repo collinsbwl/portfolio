@@ -8,13 +8,23 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { NavBar } from "@/components/nav";
 import { useTheme } from "@/components/use-theme";
 
+type Job = {
+  role: string;
+  company: string;
+  href: string;
+  period: string;
+  // logo?: string;
+};
+
 export default function Portfolio() {
   const [dark, setDark] = useTheme();
 
-  const work = [
+  // Logos that vanish on the dark theme get a filter there.
+  const work: Job[] = [
     {
       role: "AI Software Engineer intern",
       company: "Bond Brand Loyalty",
+      // logo: "/logos/bond.svg",
       href: "https://bondbl.com/bond-ai/",
       period: "May 2026 - Aug 2026",
     },
@@ -22,6 +32,7 @@ export default function Portfolio() {
     {
       role: "Software Engineer intern",
       company: "KGS Group",
+      // logo: "/logos/kgs.svg",
       href: "https://www.kgsgroup.com/about/#heading-2",
       period: "June 2025 - Aug 2025",
     },
@@ -29,6 +40,7 @@ export default function Portfolio() {
     {
       role: "Cloud Engineer Intern",
       company: "CIBC",
+      // logo: "/logos/cibc-icon.svg",
       href: "https://cibc.mediaroom.com/2025-05-27-CIBC-launches-in-house-AI-platform-enterprise-wide-after-successful-pilot",
       period: "May 2024 - Aug 2024",
     },
@@ -36,15 +48,17 @@ export default function Portfolio() {
     {
       role: "Product",
       company: "Autumn",
+      // logo: "/logos/autumn.svg",
       href: "https://www.autumn.co/",
       period: "Jan 2024 - Apr 2024",
     },
   ];
 
-  const leadership = [
+  const leadership: Job[] = [
     {
       role: "Product Lead",
       company: "Ivey Product Management Society",
+      // logo: "/logos/ips.svg",
       href: "https://iveyproductsociety.com/",
       period: "2023 - Present",
     },
@@ -52,6 +66,7 @@ export default function Portfolio() {
     {
       role: "Accelerator Incubator Lead",
       company: "Western Entrepreneurship Association",
+      // logo: "/logos/w5.svg",
       href: "https://www.w5uwo.ca/",
       period: "2024 - 2025",
     },
@@ -68,41 +83,8 @@ export default function Portfolio() {
         <div className="mb-4 grid gap-6">
           <FadeIn delay={0}>
             <header>
-              <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="mb-2 flex flex-col items-start gap-2">
                 <h1 className="text-xl font-semibold">Collin Sobowale</h1>
-                <div
-                  className={`flex items-center gap-3 ${
-                    dark
-                      ? "text-zinc-400 [&_a:hover]:text-zinc-200"
-                      : "text-zinc-600 [&_a:hover]:text-zinc-800"
-                  }`}
-                >
-                  <Link
-                    href="https://github.com/collinsbwl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="transition-colors"
-                  >
-                    <GithubIcon size={14} />
-                  </Link>
-                  <Link
-                    href="https://www.linkedin.com/in/collinsbwle/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn"
-                    className="transition-colors"
-                  >
-                    <LinkedinIcon size={14} />
-                  </Link>
-                  <Link
-                    href="mailto:collinsbwle@gmail.com"
-                    aria-label="Email"
-                    className="transition-colors"
-                  >
-                    <Mail size={15} />
-                  </Link>
-                </div>
               </div>
 
               <div
@@ -111,9 +93,9 @@ export default function Portfolio() {
                 }`}
               >
                 <p
-                  className={`font-mono ${dark ? "text-zinc-400" : "text-zinc-800"}`}
+                  className={`font-mono text-[13px] ${dark ? "text-zinc-400" : "text-zinc-800"}`}
                 >
-                  Computer Science + Business [at] Western / Ivey
+                  Computer Science + Business [at] Western
                 </p>
                 <p>
                   Passionate about competitve chess, tennis, climbing, and exploring
@@ -143,6 +125,40 @@ export default function Portfolio() {
                 */}
               </div>
 
+              <div
+                className={`mt-3 flex items-center gap-3 ${
+                  dark
+                    ? "text-zinc-400 [&_a:hover]:text-zinc-200"
+                    : "text-zinc-600 [&_a:hover]:text-zinc-800"
+                }`}
+              >
+                <Link
+                  href="https://github.com/collinsbwl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="transition-colors"
+                >
+                  <GithubIcon size={14} />
+                </Link>
+                <Link
+                  href="https://www.linkedin.com/in/collinsbwle/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="transition-colors"
+                >
+                  <LinkedinIcon size={14} />
+                </Link>
+                <Link
+                  href="mailto:collinsbwle@gmail.com"
+                  aria-label="Email"
+                  className="transition-colors"
+                >
+                  <Mail size={15} />
+                </Link>
+              </div>
+
               {/* Border Line */}
               <div
                 className={`mt-4 border-t ${dark ? "border-zinc-800" : "border-zinc-300"}`}
@@ -166,7 +182,7 @@ export default function Portfolio() {
             >
               <div>
                 <h2
-                  className={`mb-3 text-sm font-mono ${
+                  className={`mb-3 text-xs font-mono ${
                     dark ? "text-zinc-400" : "text-zinc-600"
                   }`}
                 >
@@ -222,6 +238,7 @@ export default function Portfolio() {
                               className="ml-1 inline opacity-70"
                             />
                           </span>
+
                         </div>
 
                         {/*Time*/}

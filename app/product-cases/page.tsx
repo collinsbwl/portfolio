@@ -14,7 +14,7 @@ export default function WritingPage() {
   return (
     <PageShell>
       <FadeIn delay={0}>
-        <h1 className="mb-3 text-md font-mono text-zinc-800 dark:text-zinc-200">
+        <h1 className="mb-3 text-xs font-mono text-zinc-800 dark:text-zinc-200">
           /product-cases
         </h1>
         {/* <WritingList posts={posts} /> */}

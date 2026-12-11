@@ -59,7 +59,7 @@ export function NavBar({
         {[
           { href: "/", label: "home" },
           { href: "/projects", label: "projects" },
-          { href: "/product-cases", label: "product cases" },
+          { href: "/product-cases", label: "product" },
         ].map(({ href, label }) => (
           <li key={href}>
             <Link
